@@ -17,8 +17,10 @@ Measuring prompt-injection defences against policy-conformant attacks. Apache-2.
    `auth/extauth` handlers, and a conformance scenario ([#1418](https://github.com/modelcontextprotocol/go-sdk/pull/1418),
    [#1419](https://github.com/modelcontextprotocol/go-sdk/pull/1419), [#1432](https://github.com/modelcontextprotocol/go-sdk/pull/1432),
    [#1433](https://github.com/modelcontextprotocol/go-sdk/pull/1433), [#1465](https://github.com/modelcontextprotocol/go-sdk/pull/1465)),
-   plus a fix in the Streamable HTTP server, which accepted `Mcp-Param` headers carrying unencoded non-ASCII values
-   that the 2026-07-28 spec requires it to reject ([#1521](https://github.com/modelcontextprotocol/go-sdk/pull/1521))
+   plus fixes for the 2026-07-28 spec: the Streamable HTTP server accepted `Mcp-Param` headers carrying unencoded
+   non-ASCII values ([#1521](https://github.com/modelcontextprotocol/go-sdk/pull/1521)) and could send unrequested notifications
+   on `subscriptions/listen` streams ([#1553](https://github.com/modelcontextprotocol/go-sdk/pull/1553)), and the client still ran
+   elicitation and sampling handlers for standalone server requests ([#1554](https://github.com/modelcontextprotocol/go-sdk/pull/1554))
 - **[Falco](https://falco.org) (CNCF)**: a fix for `program_output`, which could kill Falco with `SIGPIPE` or silently
   drop alerts when the program exited ([falcosecurity/falco#4042](https://github.com/falcosecurity/falco/pull/4042)),
   and detection of `sitecustomize`/`usercustomize` persistence, MITRE ATT&CK T1546.018
