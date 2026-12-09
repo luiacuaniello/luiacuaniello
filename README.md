@@ -13,14 +13,18 @@ to sensitive data, and checks its own scores against what AWS actually allows. A
 Measuring prompt-injection defences against policy-conformant attacks. Apache-2.0.
 
 ### Contributions
-- **[Model Context Protocol Go SDK](https://github.com/modelcontextprotocol/go-sdk)** (official, maintained with Google): OAuth fixes in the client and the
-   `auth/extauth` handlers, and a conformance scenario ([#1418](https://github.com/modelcontextprotocol/go-sdk/pull/1418),
-   [#1419](https://github.com/modelcontextprotocol/go-sdk/pull/1419), [#1432](https://github.com/modelcontextprotocol/go-sdk/pull/1432),
-   [#1433](https://github.com/modelcontextprotocol/go-sdk/pull/1433), [#1465](https://github.com/modelcontextprotocol/go-sdk/pull/1465)),
-   plus fixes for the 2026-07-28 spec: the Streamable HTTP server accepted `Mcp-Param` headers carrying unencoded
-   non-ASCII values ([#1521](https://github.com/modelcontextprotocol/go-sdk/pull/1521)) and could send unrequested notifications
-   on `subscriptions/listen` streams ([#1553](https://github.com/modelcontextprotocol/go-sdk/pull/1553)), and the client still ran
-   elicitation and sampling handlers for standalone server requests ([#1554](https://github.com/modelcontextprotocol/go-sdk/pull/1554))
+- **[Model Context Protocol Go SDK](https://github.com/modelcontextprotocol/go-sdk)** (official, maintained with Google):
+  - OAuth fixes in the client and the `auth/extauth` handlers, and a conformance scenario
+    ([#1418](https://github.com/modelcontextprotocol/go-sdk/pull/1418), [#1419](https://github.com/modelcontextprotocol/go-sdk/pull/1419),
+    [#1432](https://github.com/modelcontextprotocol/go-sdk/pull/1432), [#1433](https://github.com/modelcontextprotocol/go-sdk/pull/1433),
+    [#1465](https://github.com/modelcontextprotocol/go-sdk/pull/1465))
+  - A fix for an information leak in the server's bearer-token middleware (`RequireBearerToken`): it sent the token
+    verifier's error text to unauthenticated clients, which could reveal internal details such as the address of an
+    introspection endpoint ([#1581](https://github.com/modelcontextprotocol/go-sdk/pull/1581))
+  - Fixes for the 2026-07-28 spec: the Streamable HTTP server accepted `Mcp-Param` headers carrying unencoded
+    non-ASCII values ([#1521](https://github.com/modelcontextprotocol/go-sdk/pull/1521)) and could send unrequested notifications
+    on `subscriptions/listen` streams ([#1553](https://github.com/modelcontextprotocol/go-sdk/pull/1553)), and the client still ran
+    elicitation and sampling handlers for standalone server requests ([#1554](https://github.com/modelcontextprotocol/go-sdk/pull/1554))
 - **[Falco](https://falco.org) (CNCF)**: a fix for `program_output`, which could kill Falco with `SIGPIPE` or silently
   drop alerts when the program exited ([falcosecurity/falco#4042](https://github.com/falcosecurity/falco/pull/4042)),
   and detection of `sitecustomize`/`usercustomize` persistence, MITRE ATT&CK T1546.018
@@ -29,7 +33,6 @@ Measuring prompt-injection defences against policy-conformant attacks. Apache-2.
   vulnerability database was built, so Trivy reported no vulnerabilities on Oracle Linux 10 images
   ([aquasecurity/trivy-db#711](https://github.com/aquasecurity/trivy-db/pull/711)), plus its end-of-life date in the
   scanner ([aquasecurity/trivy#11601](https://github.com/aquasecurity/trivy/pull/11601))
-
 - **[Gemini CLI](https://github.com/google-gemini/gemini-cli) (Google)**: root-caused a startup crash under the macOS Seatbelt sandbox,
   an unhandled async `fs.watch` error plus trust settings the sandbox could no longer save; both fixes build on the analysis
   ([#28598](https://github.com/google-gemini/gemini-cli/issues/28598), fixed in [#30143](https://github.com/google-gemini/gemini-cli/pull/30143)
