@@ -1,6 +1,5 @@
-Security software engineer in Naples, Italy. I build open-source tools for cloud and
-Kubernetes security, and I measure whether they are right. · [a3thinker.it](https://www.a3thinker.it) · [LinkedIn](https://www.linkedin.com/in/luiacuaniello/)
-
+Security software engineer based in Naples, Italy, working on open-source tools for cloud security.<br>
+[a3thinker.it](https://www.a3thinker.it) · [LinkedIn](https://www.linkedin.com/in/luiacuaniello/)
 ### PerspectiveGraph
 [Repository](https://github.com/luiacuaniello/perspectivegraph) · [Docs](https://docs.a3thinker.it/) · [Live demo](https://demo.a3thinker.it)
 
@@ -8,7 +7,7 @@ An attack-path engine in Go. It fails the pull request that opens a route from t
 to sensitive data, and checks its own scores against what AWS actually allows. Apache-2.0.
 
 ### Geryon
-[Repository](https://github.com/luiacuaniello/geryon)
+[Repository](https://github.com/luiacuaniello/geryon) · Preprint: [*Within Policy: Measuring Action-Level Prompt-Injection Defences on Attacks That Request No New Tool*](https://doi.org/10.5281/zenodo.24745098)
 
 Measuring prompt-injection defences against policy-conformant attacks. Apache-2.0.
 
