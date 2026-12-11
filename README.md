@@ -24,10 +24,14 @@ Measuring prompt-injection defences against policy-conformant attacks. Apache-2.
     non-ASCII values ([#1521](https://github.com/modelcontextprotocol/go-sdk/pull/1521)) and could send unrequested notifications
     on `subscriptions/listen` streams ([#1553](https://github.com/modelcontextprotocol/go-sdk/pull/1553)), and the client still ran
     elicitation and sampling handlers for standalone server requests ([#1554](https://github.com/modelcontextprotocol/go-sdk/pull/1554))
-- **[Falco](https://falco.org) (CNCF)**: a fix for `program_output`, which could kill Falco with `SIGPIPE` or silently
-  drop alerts when the program exited ([falcosecurity/falco#4042](https://github.com/falcosecurity/falco/pull/4042)),
-  and detection of `sitecustomize`/`usercustomize` persistence, MITRE ATT&CK T1546.018
-  ([falcosecurity/rules#392](https://github.com/falcosecurity/rules/pull/392))
+- **[Falco](https://falco.org) (CNCF)**:
+  - A fix for `program_output`, which could kill Falco with `SIGPIPE` or silently drop alerts when the program exited
+    ([falcosecurity/falco#4042](https://github.com/falcosecurity/falco/pull/4042))
+  - A fix in the kernel module and the modern eBPF probe: both reported `fchownat` calls made with `AT_SYMLINK_NOFOLLOW`
+    as if they had followed the symlink. GNU `chown -h` and `chown -R` pass that flag, and so does `lchown()` on arm64
+    ([falcosecurity/libs#3184](https://github.com/falcosecurity/libs/pull/3184))
+  - Detection of `sitecustomize`/`usercustomize` persistence, MITRE ATT&CK T1546.018
+    ([falcosecurity/rules#392](https://github.com/falcosecurity/rules/pull/392))
 - **[Trivy](https://trivy.dev) (Aqua Security)**: Oracle Linux 10 support. Its advisories were dropped when the
   vulnerability database was built, so Trivy reported no vulnerabilities on Oracle Linux 10 images
   ([aquasecurity/trivy-db#711](https://github.com/aquasecurity/trivy-db/pull/711)), plus its end-of-life date in the
