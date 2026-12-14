@@ -37,7 +37,7 @@ Measuring prompt-injection defences against policy-conformant attacks. Apache-2.
     reported no vulnerabilities on Oracle Linux 10 images
     ([aquasecurity/trivy-db#711](https://github.com/aquasecurity/trivy-db/pull/711)), plus its end-of-life date in the
     scanner ([aquasecurity/trivy#11601](https://github.com/aquasecurity/trivy/pull/11601))
-    - A fix for Amazon Linux scans: official packages whose RPM vendor Trivy didn't recognize, Amazon Corretto among
+  - A fix for Amazon Linux scans: official packages whose RPM vendor Trivy didn't recognize, Amazon Corretto among
     them, were skipped as third-party, so their vulnerabilities went unreported
     ([aquasecurity/trivy#11774](https://github.com/aquasecurity/trivy/pull/11774)), plus a test that third-party
     packages don't get their installed files collected
