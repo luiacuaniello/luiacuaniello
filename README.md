@@ -74,6 +74,23 @@ Measuring prompt-injection defences against policy-conformant attacks. Apache-2.
 </details>
 
 <details open>
+<summary><b>OpenShell</b> (CNCF, started at NVIDIA)</summary>
+
+<br>
+
+**[OpenShell](https://github.com/ai-openshell/openshell) (CNCF, started at NVIDIA)**, a sandboxed runtime for AI agents:
+
+- A fix in the gateway's driver launcher (Rust): on macOS, every start logged a false authentication failure on the
+  compute driver's socket. The launcher closed its readiness connection before the driver could read the peer's
+  process ID; it now keeps that connection and uses it for the gRPC channel
+  ([#6777](https://github.com/ai-openshell/openshell/pull/6777))
+- Found that the documented Homebrew uninstall left the gateway database, the credential encryption key and the TLS
+  private keys on disk ([#6548](https://github.com/ai-openshell/openshell/issues/6548), fixed in
+  [#6746](https://github.com/ai-openshell/openshell/pull/6746))
+
+</details>
+
+<details open>
 <summary><b>Trivy</b> (Aqua Security)</summary>
 
 <br>
