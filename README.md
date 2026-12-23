@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.a3thinker.it"><img src="https://img.shields.io/badge/a3thinker.it-0F766E?style=for-the-badge" alt="a3thinker.it"></a>
+  <a href="https://www.a3thinker.it"><img src="https://img.shields.io/badge/website-0F766E?style=for-the-badge" alt="a3thinker.it"></a>
   <a href="https://www.linkedin.com/in/luiacuaniello/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
 </p>
 
